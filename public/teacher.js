@@ -8,7 +8,14 @@ const call = (url, body) => request(url, body, pin ? { 'X-Pin': pin } : {});
 const show = id => ['login', 'home-view', 'game-view'].forEach(v => $('#' + v).classList.toggle('hide', v !== id));
 const guard = fn => async (...a) => {
   try { await fn(...a); }
-  catch (e) { if (e.status === 401) { clearInterval(poll); show('login'); } toast(e.message); }
+  catch (e) {
+    if ([401, 429, 503].includes(e.status)) {
+      clearInterval(poll);
+      show('login');
+      $('#loginmsg').textContent = e.status === 401 ? (pin ? 'Parol noto‘g‘ri.' : '') : e.message;
+    }
+    toast(e.message);
+  }
 };
 
 const home = guard(async () => {
