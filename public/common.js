@@ -22,6 +22,18 @@ function toast(text) {
   setTimeout(() => el.remove(), 3200);
 }
 
+// Kutilmagan xatolar jim qolmasin: sahifa tepasida ko‘rsatiladi (tashxis uchun)
+function showFatal(msg) {
+  if (document.querySelector('.fatal')) return;
+  const el = document.createElement('div');
+  el.className = 'fatal';
+  el.style.cssText = 'position:fixed;left:0;right:0;bottom:0;z-index:40;background:#b42318;color:#fff;padding:10px 16px;font:600 14px system-ui';
+  el.textContent = 'Sahifada xatolik: ' + msg + ' — Ctrl+F5 bosib yangilang. Yordam bermasa, shu yozuvni dasturchiga yuboring.';
+  document.body.append(el);
+}
+window.addEventListener('error', e => showFatal(e.message || 'noma’lum xato'));
+window.addEventListener('unhandledrejection', e => showFatal(e.reason?.message || String(e.reason)));
+
 function confetti() {
   const colors = ['#e5484d', '#2f6fed', '#12a150', '#ffc53d', '#8e4ec6'];
   for (let i = 0; i < 90; i++) {

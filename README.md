@@ -13,6 +13,10 @@ O'qituvchi paneli: http://localhost:3000. Node.js 18+ kerak.
 4. Talabalar o'z guruhining QR kodini skanerlaydi.
 5. "Boshlash". Proyektorda "Proyektor" sahifasini oching.
 
+## Tayyor to'plamlar
+Panelning tepasida "Tayyor to'plamlar" bor: "Iqtisodiyotda ma'lumotlar tahlili" o'quv qo'llanmasi (2-qism) 8–14-boblari uchun 43–49 tadan savol. Bobni tanlang, 4 guruh va 15 so'z o'zi qo'yiladi; guruhlar orasida ba'zi savollar takrorlanishi mumkin.
+Savollar `tools/mavzular-src.js` va `tools/mavzular-extra.js` da; tahrirlagandan keyin `node tools/build-mavzular.js` ni ishga tushiring (`public/mavzular.json` yangilanadi).
+
 ## Ball tizimi
 - So'z: 10 + har harfga 2 ball
 - Noto'g'ri to'liq so'z: −2; harf ochish: −5
@@ -26,3 +30,7 @@ O'qituvchi paneli: http://localhost:3000. Node.js 18+ kerak.
 
 ## Internetga joylash
 [CLOUDFLARE.md](CLOUDFLARE.md) ga qarang.
+
+Kerakli sozlamalar (secret sifatida, `npx wrangler secret put <NOM>`):
+- `ADMIN_PASSWORD` — majburiy, kamida 8 belgi (lotin harf/raqam). Bo'lmasa panel ochilmaydi.
+- `ANTHROPIC_API_KEY` — ixtiyoriy, faqat AI rejimi uchun.

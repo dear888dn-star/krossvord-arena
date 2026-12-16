@@ -11,7 +11,8 @@
   <section id="login" class="card hide">
     <h2>O‘qituvchi paroli</h2>
     <p class="muted">Internetda: o‘rnatishda berilgan parol. Kompyuterda: server oynasidagi PIN.</p>
-    <div class="actions"><input id="pin" type="password" style="max-width:200px"><button id="enter">Kirish</button></div>
+    <div class="actions"><input id="pin" type="password" autocomplete="current-password" placeholder="Parol yoki PIN" style="max-width:200px"><button id="enter">Kirish</button>
+      <label class="muted"><input type="checkbox" id="showpin"> Ko‘rsatish</label></div>
     <p id="loginmsg" class="muted" style="color:#c0392b"></p>
   </section>
 

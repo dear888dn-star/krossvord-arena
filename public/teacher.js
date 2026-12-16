@@ -5,7 +5,10 @@ let game = null;
 let poll = null;
 
 const call = (url, body) => request(url, body, pin ? { 'X-Pin': pin } : {});
-const show = id => ['login', 'home-view', 'game-view'].forEach(v => $('#' + v).classList.toggle('hide', v !== id));
+const show = id => {
+  ['login', 'home-view', 'game-view'].forEach(v => $('#' + v).classList.toggle('hide', v !== id));
+  if (id === 'login') $('#pin').focus();
+};
 const guard = fn => async (...a) => {
   try { await fn(...a); }
   catch (e) {
@@ -204,7 +207,8 @@ $('#csv').onclick = () => {
 
 $('#home').onclick = ev => { ev.preventDefault(); home(); };
 $('#enter').onclick = () => { pin = $('#pin').value.trim(); sessionStorage.setItem('pin', pin); home(); };
-$('#pin').onkeydown = e => e.key === 'Enter' && $('#enter').click();
+$('#showpin').onchange = () => { $('#pin').type = $('#showpin').checked ? 'text' : 'password'; };
+$('#pin').onkeydown =e => e.key === 'Enter' && $('#enter').click();
 
 (async () => {
   const id = location.hash.slice(1);
