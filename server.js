@@ -83,7 +83,7 @@ function api(req, url) {
   });
 }
 
-const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml' };
+const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.json': 'application/json' };
 
 const server = http.createServer(async (req, res) => {
   try {
@@ -91,7 +91,7 @@ const server = http.createServer(async (req, res) => {
     if (url.pathname.startsWith('/api/')) return send(res, 200, await api(req, url));
     const name = url.pathname === '/' ? 'index.html' : url.pathname.slice(1);
     const file = path.join(PUBLIC, name);
-    if (!/^[\w-]+\.(html|js|css|svg)$/.test(name) || !fs.existsSync(file)) return send(res, 404, { error: 'Topilmadi' });
+    if (!/^[\w-]+\.(html|js|css|svg|json)$/.test(name) || !fs.existsSync(file)) return send(res, 404, { error: 'Topilmadi' });
     send(res, 200, fs.readFileSync(file), TYPES[path.extname(file)] + '; charset=utf-8');
   } catch (e) {
     if (!e.status) console.error(e);

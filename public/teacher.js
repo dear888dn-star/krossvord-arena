@@ -54,6 +54,22 @@ const settings = () => ({
   minutes: +$('#minutes').value, mode: $('#mode').value, difficulty: $('#difficulty').value, engine: $('#engine').value,
 });
 
+fetch('mavzular.json').then(r => r.json()).then(list => {
+  $('#ready').innerHTML = list.map((c, i) => `<option value="${i}">${esc(c.title)} (${c.items.length} savol)</option>`).join('');
+  $('#useready').onclick = () => {
+    const c = list[$('#ready').value];
+    $('#title').value = c.title;
+    $('#words').value = 15;
+    $('#groups').value = 4;
+    $('#mode').value = 'different';
+    $('#items').innerHTML = '';
+    c.items.forEach(i => addItem(i.answer, i.clue));
+    $('#review').classList.remove('hide');
+    $('#status').textContent = `✅ “${c.title}” yuklandi. Tekshirib, “Krossvordlarni tuzish” ni bosing.`;
+    $('#review').scrollIntoView({ behavior: 'smooth' });
+  };
+}).catch(() => {});
+
 function addItem(answer = '', clue = '') {
   const row = document.createElement('div');
   row.className = 'item';
