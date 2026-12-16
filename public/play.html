@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Krossvord Arena — o‘yin</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><h1 id="head">🧩 Krossvord Arena</h1><div><span id="score"></span></div><div id="timer" class="timer"></div></header>
+<main>
+  <section id="join" class="card hide">
+    <h2 id="jtitle"></h2>
+    <div class="field"><label for="name">Ism-familiyangiz</label><input id="name" maxlength="30" autocomplete="name"></div>
+    <button id="go">Guruhga qo‘shilish</button>
+  </section>
+  <section id="lobby" class="card hide">
+    <div class="big">⏳</div>
+    <h2 style="text-align:center">O‘qituvchi o‘yinni boshlashini kuting</h2>
+    <p id="members" style="text-align:center"></p>
+  </section>
+  <div id="play" class="hide">
+    <div class="current"><div id="curclue"></div>
+      <div class="actions" style="margin-top:8px"><button id="check">✔ Tekshirish</button><button class="alt" id="hint">💡 Harf ochish (−5)</button></div>
+    </div>
+    <div class="card gridwrap"><div id="grid" class="grid"></div></div>
+    <div class="card clues"><div><h2>Eniga →</h2><div id="across"></div></div><div><h2>Bo‘yiga ↓</h2><div id="down"></div></div></div>
+    <div class="keys" id="keys"></div>
+  </div>
+  <section id="end" class="card hide"><div class="big">🏁</div><h2 id="endtitle" style="text-align:center"></h2><div id="final"></div></section>
+</main>
+<script src="common.js"></script>
+<script src="play.js"></script>
+</body>
+</html>

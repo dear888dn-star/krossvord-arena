@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Krossvord Arena — o‘qituvchi paneli</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><h1>🧩 Krossvord Arena · O‘qituvchi paneli</h1><a href="#" id="home">Bosh sahifa</a></header>
+<main>
+  <section id="login" class="card hide">
+    <h2>O‘qituvchi paroli</h2>
+    <p class="muted">Internetda: o‘rnatishda berilgan parol. Kompyuterda: server oynasidagi PIN.</p>
+    <div class="actions"><input id="pin" type="password" style="max-width:200px"><button id="enter">Kirish</button></div>
+  </section>
+
+  <div id="home-view" class="hide">
+    <section class="card">
+      <h2>1. Ma’ruza materiali</h2>
+      <div class="row">
+        <div><label for="title">Mavzu nomi</label><input id="title" placeholder="Masalan: Hujayra tuzilishi"></div>
+        <div><label for="subject">Fan</label><input id="subject" placeholder="Biologiya"></div>
+        <div><label for="saved">Avvalgi materiallar</label><select id="saved"></select></div>
+      </div>
+      <div class="field"><label for="file">Fayl (.docx, .pptx, .txt, .pdf)</label><input id="file" type="file" accept=".docx,.pptx,.txt,.md,.pdf"></div>
+      <div class="field"><label for="text">yoki matnni shu yerga qo‘ying</label><textarea id="text"></textarea></div>
+      <div class="row">
+        <div><label for="words">Har krossvordda so‘z</label><input id="words" type="number" min="5" max="30" value="10"></div>
+        <div><label for="groups">Guruhlar soni</label><input id="groups" type="number" min="1" max="8" value="4"></div>
+        <div><label for="minutes">Taymer (daqiqa)</label><input id="minutes" type="number" min="1" max="120" value="10"></div>
+        <div><label for="mode">Krossvordlar</label><select id="mode"><option value="different">Har guruhga har xil</option><option value="same">Hammaga bir xil</option></select></div>
+        <div><label for="difficulty">Qiyinlik (AI)</label><select id="difficulty"><option>oson</option><option selected>o‘rta</option><option>qiyin</option></select></div>
+        <div><label for="engine">Tahlil usuli</label><select id="engine"><option value="ai">Sun’iy intellekt (Claude)</option><option value="offline">Oddiy (internetsiz)</option></select></div>
+      </div>
+      <div class="actions"><button id="generate">✨ So‘z va savollarni tayyorlash</button><span id="status" class="muted"></span></div>
+    </section>
+
+    <section id="review" class="card hide">
+      <h2>2. Tekshiring va tahrirlang</h2>
+      <p class="muted">Xato yoki noaniq savollarni to‘g‘rilang. Ro‘yxat boshidagi so‘zlar ustuvor.</p>
+      <div id="items" style="margin:12px 0"></div>
+      <div class="actions"><button class="alt" id="add">+ So‘z qo‘shish</button><button id="create">🚀 Krossvordlarni tuzish</button></div>
+    </section>
+
+    <section class="card"><h2>O‘yinlar</h2><div id="games"></div></section>
+
+    <section class="card">
+      <h2>Sozlamalar</h2>
+      <label for="key">Claude API kaliti (platform.claude.com dan olinadi)</label>
+      <div class="actions"><input id="key" type="password" autocomplete="off" style="max-width:420px"><button class="alt" id="savekey">Saqlash</button><span id="keystate" class="muted"></span></div>
+      <p class="muted" id="info" style="margin-top:8px"></p>
+    </section>
+  </div>
+
+  <div id="game-view" class="hide">
+    <section class="card">
+      <div class="actions" style="justify-content:space-between">
+        <div><h2 id="gtitle"></h2><span id="gstatus" class="muted"></span></div>
+        <div id="gtimer" class="timer"></div>
+        <div class="actions">
+          <button id="start">▶ Boshlash</button>
+          <button class="alt" id="extend">+1 daqiqa</button>
+          <button class="bad" id="stop">■ Tugatish</button>
+          <a class="btn alt" id="board" target="_blank">📺 Proyektor</a>
+          <button class="alt" id="print">🖨 Chop etish</button>
+          <button class="alt" id="csv">⬇ Natijalar</button>
+        </div>
+      </div>
+    </section>
+    <section class="card"><h2>Guruhlar uchun QR kodlar</h2><div class="groups" id="qrs"></div></section>
+    <section class="card"><h2>Reyting</h2><div id="ranking"></div></section>
+    <section class="card"><h2>Javoblar kaliti (faqat o‘qituvchi uchun)</h2><div id="answers"></div></section>
+    <div class="print-only" id="sheets"></div>
+  </div>
+</main>
+<script src="common.js"></script>
+<script src="teacher.js"></script>
+</body>
+</html>

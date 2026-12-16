@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Krossvord Arena — reyting</title>
+<link rel="stylesheet" href="style.css">
+<style>body{font-size:19px}main{max-width:900px}</style>
+</head>
+<body>
+<header><h1 id="title">Reyting</h1><div id="timer" class="timer" style="font-size:56px"></div></header>
+<main><div id="winner" class="card big hide"></div><div id="ranking"></div></main>
+<script src="common.js"></script>
+<script>
+const id = new URLSearchParams(location.search).get('g');
+let celebrated = false;
+async function refresh() {
+  try {
+    const g = await request('/api/board/' + encodeURIComponent(id));
+    $('#title').textContent = `${g.title} · ${STATUS[g.status]}`;
+    $('#timer').textContent = g.status === 'running' ? mmss(g.remaining) : g.status === 'lobby' ? mmss(g.minutes * 60) : '🏁';
+    $('#timer').classList.toggle('low', g.status === 'running' && g.remaining <= 30);
+    $('#ranking').innerHTML = ranking(g.standings, g.status);
+    const w = g.standings[0];
+    $('#winner').classList.toggle('hide', !(g.status === 'ended' && w.score > 0));
+    $('#winner').textContent = `🏆 G‘olib: ${w.name} — ${w.score} ball`;
+    if (g.status === 'ended' && !celebrated) { celebrated = true; confetti(); }
+  } catch (e) { toast(e.message); }
+  setTimeout(refresh, 2500);
+}
+refresh();
+</script>
+</body>
+</html>
